@@ -1,14 +1,40 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gartenratgeber | Pflanzenpflege für Garten und Balkon</title><meta name="description" content="Praktische Tipps zur Pflanzenpflege für Beet, Kübel und Balkon. Entdecken Sie den Ratgeber zum Überwintern von Eukalyptus."><link rel="stylesheet" href="assets/site.css"></head>
-<body><a class="skip" href="#inhalt">Zum Inhalt</a>
-<header><div class="wrap bar"><a class="brand" href="index.html">Gartenratgeber</a><nav aria-label="Hauptnavigation"><a aria-current="page" href="index.html">Startseite</a><a href="#ratgeber">Ratgeber</a></nav></div></header>
+<body class="home-page"><a class="skip" href="#inhalt">Zum Inhalt</a>
+<header><div class="wrap bar"><a class="brand" href="index.html">Gartenratgeber</a><nav aria-label="Hauptnavigation"><a href="index.html" aria-current="page">Startseite</a><a href="#pflegefinder">Pflegefinder</a><a href="#ratgeber">Ratgeber</a></nav></div></header>
 <main id="inhalt" class="wrap">
-<div class="hero"><div class="intro"><p class="label">Für Beet, Kübel und Balkon</p><h1>Pflanzenpflege durchs Gartenjahr</h1><p class="lede">Was braucht Ihre Pflanze gerade? Finden Sie praktische Hinweise zu Standort, Pflege und Winterschutz.</p><a class="button" href="eukalyptus-ueberwintern.html">Eukalyptus überwintern</a></div><img src="assets/eukalyptus.webp" alt="Silbrig-grüne Eukalyptusblätter im Morgenlicht"></div>
+<div class="home-tools">
+  <section class="plant-search" aria-labelledby="home-title">
+    <p class="label">Für Beet, Kübel und Balkon</p>
+    <h1 id="home-title">Pflanzenpflege leicht gemacht</h1>
+    <p class="lede">Finden Sie den passenden Standort, gießen und düngen Sie nach Bedarf und bringen Sie Ihre Kübelpflanzen gut durch den Winter.</p>
+    <div class="search-ui" role="search" aria-label="Ratgeber durchsuchen" hidden>
+      <label for="plant-search">Pflanze oder Pflegethema suchen</label>
+      <div class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg><input id="plant-search" type="search" placeholder="Welche Pflanze suchen Sie?" autocomplete="off" aria-controls="search-results"></div>
+      <p class="search-status" id="search-status" role="status"></p><ul id="search-results" class="search-results" hidden></ul>
+    </div>
+    <noscript><p><a href="#ratgeber">Zu den Pflanzenratgebern</a></p></noscript>
+  </section>
+  <section class="care-finder" id="pflegefinder" aria-labelledby="finder-title">
+    <h2 id="finder-title">Was braucht Ihre Pflanze?</h2>
+    <div class="finder-controls" hidden>
+      <div><label for="finder-plant">Pflanze</label><select id="finder-plant"><option value="dipladenia">Dipladenia</option><option value="eukalyptus">Eukalyptus</option></select></div>
+      <div><label for="finder-topic">Pflegethema</label><select id="finder-topic"></select></div>
+    </div>
+    <div class="finder-answer" aria-live="polite"><p id="finder-answer">Stellen Sie die Dipladenia vor dem ersten Frost hell und frostfrei. Gießen Sie im Winter sparsamer.</p><a id="finder-link" href="dipladenia-pflegen.html#ueberwintern">Zum Dipladenia-Ratgeber</a></div>
+  </section>
+</div>
+<nav class="topics" aria-label="Pflegethemen"><a href="#ratgeber"><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11M12 14C5 14 3 10 3 5c6 0 9 3 9 9ZM12 11c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg></span>Pflanzenpflege</a><a href="#saison"><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg></span>Überwintern</a><a href="dipladenia-pflegen.html#giessen"><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 5 7 9 7 13a7 7 0 0 1-14 0c0-4 4-8 7-13Z"/><path d="M8 16a4 4 0 0 0 4 4"/></svg></span>Gießen</a><a href="dipladenia-pflegen.html#duengen"><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V9c0-4 3-6 7-6 0 4-3 6-7 6Zm0 4H5m7 0h7M12 13c-5 0-7-3-7-6 4 0 7 2 7 6Z"/></svg></span>Düngen</a><a href="dipladenia-pflegen.html#standort"><span class="topic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></span>Standort</a></nav>
+<section class="season-strip" id="saison" aria-labelledby="season-title">
+  <h2 id="season-title">Im Winter</h2>
+  <p id="season-tip">Kontrollieren Sie die Erde im Eukalyptuskübel an frostfreien Tagen. Gießen Sie bei Bedarf und lassen Sie überschüssiges Wasser ablaufen.</p>
+  <a id="season-link" href="eukalyptus-ueberwintern.html#kuebel">Tipps für den Winter</a>
+</section>
 <section id="ratgeber"><h2>Aktueller Ratgeber</h2><article class="feature"><img src="assets/eukalyptus.webp" alt="" loading="lazy"><div><p class="label">Winterschutz</p><h3>Eukalyptus überwintern</h3><p>Kann Ihr Eukalyptus draußen bleiben? Wählen Sie zwischen Kübel, Beet und Winterquartier und erfahren Sie, worauf es ankommt.</p><a href="eukalyptus-ueberwintern.html">Weiterlesen</a></div></article>
-<article class="card"><p class="label">Pflanzenpflege</p><h3>Dipladenia pflegen</h3><p>Tipps zu Standort, Gießen, Düngen und frostfreiem Überwintern.</p><a href="dipladenia-pflegen.html">Weiterlesen</a></article>
+<article class="card photo-card"><img src="assets/dipladenia.jpg" alt="Blühende Dipladenia mit glänzendem Laub" width="640" height="480" decoding="async" loading="lazy"><small class="photo-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Mandevilla_sanderi.jpg">Oeropium</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></small><p class="label">Pflanzenpflege</p><h3>Dipladenia pflegen</h3><p>Tipps zu Standort, Gießen, Düngen und frostfreiem Überwintern.</p><a href="dipladenia-pflegen.html">Weiterlesen</a></article>
 </section>
 <section aria-labelledby="standorte"><h2>Wo steht Ihr Eukalyptus?</h2><div class="grid">
 <article class="card"><h3>Im Kübel</h3><p>Den Wurzelballen vor längerem Frost schützen.</p><a href="eukalyptus-ueberwintern.html#kuebel">Tipps für Kübelpflanzen</a></article>
 <article class="card"><h3>Im Beet</h3><p>Art, Standort und Alter der Pflanze einschätzen.</p><a href="eukalyptus-ueberwintern.html#beet">Tipps fürs Beet</a></article>
 <article class="card"><h3>Drinnen</h3><p>Einen hellen, kühlen Winterplatz finden.</p><a href="eukalyptus-ueberwintern.html#drinnen">Tipps fürs Winterquartier</a></article>
-</div></section></main><footer><div class="wrap">Gartenratgeber · Pflanzenpflege</div></footer></body></html>
+</div></section></main><footer><div class="wrap">Gartenratgeber · Pflanzenpflege</div></footer><script src="assets/care.js" defer></script></body></html>

@@ -1,0 +1,105 @@
+const plants = {
+  dipladenia: {
+    name: 'Dipladenia',
+    title: 'Dipladenia pflegen',
+    url: 'dipladenia-pflegen.html',
+    keywords: 'Mandevilla Balkon Kübel Sorten Gefäße Blüten',
+    topics: {
+      winter: ['Überwintern', 'ueberwintern', 'Stellen Sie die Dipladenia vor dem ersten Frost hell und frostfrei. Gießen Sie im Winter sparsamer.'],
+      water: ['Gießen', 'giessen', 'Gießen Sie, sobald die obere Erdschicht leicht trocken ist. Lassen Sie überschüssiges Wasser ablaufen und leeren Sie den Untersetzer.'],
+      feed: ['Düngen', 'duengen', 'Verwenden Sie während des Wachstums und der Blüte einen Dünger für Blühpflanzen. Dosieren Sie ihn nach Herstellerangabe.'],
+      place: ['Standort', 'standort', 'Wählen Sie einen hellen, warmen Platz. Schützen Sie die Pflanze vor starkem Wind und anhaltendem Regen.'],
+      cut: ['Schneiden', 'sommerpflege', 'Kürzen Sie zu lange oder beschädigte Triebe vorsichtig. Richten Sie neue Triebe rankender Sorten an der Kletterhilfe aus.']
+    }
+  },
+  eukalyptus: {
+    name: 'Eukalyptus',
+    title: 'Eukalyptus überwintern',
+    url: 'eukalyptus-ueberwintern.html',
+    keywords: 'Eucalyptus Frost Beet Kübel Topf drinnen Winterquartier',
+    topics: {
+      winter: ['Überwintern', 'kuebel', 'Schützen Sie den Kübel vor längerem Frost. Bringen Sie ihn bei Bedarf vorübergehend an einen hellen, frostfreien Platz.'],
+      water: ['Gießen', 'kuebel', 'Prüfen Sie die Erde an frostfreien Tagen. Gießen Sie bei Bedarf und lassen Sie das überschüssige Wasser ablaufen.'],
+      place: ['Standort im Winter', 'drinnen', 'Wählen Sie drinnen einen hellen, kühlen Standort. Gießen Sie so, dass der Ballen weder austrocknet noch im Wasser steht.'],
+      frost: ['Winterhärte', 'winterhart', 'Prüfen Sie die Sorte auf dem Etikett. Ein Kübel kühlt schneller aus als ein gut eingewachsener Wurzelballen im Beet.']
+    }
+  }
+};
+
+const search = document.querySelector('#plant-search');
+const results = document.querySelector('#search-results');
+const searchStatus = document.querySelector('#search-status');
+const normalize = (text) => text.toLowerCase().replaceAll('ß', 'ss')
+  .replaceAll('ae', 'a').replaceAll('oe', 'o').replaceAll('ue', 'u')
+  .normalize('NFD').replace(/\p{M}/gu, '');
+
+search.closest('.search-ui').hidden = false;
+search.addEventListener('input', () => {
+  const query = normalize(search.value.trim());
+  results.replaceChildren();
+  results.hidden = true;
+  searchStatus.textContent = '';
+  if (!query) return;
+
+  const words = query.split(/\s+/);
+  const matches = Object.values(plants).filter((plant) => {
+    const topics = Object.values(plant.topics).map(([label]) => label);
+    const index = normalize([plant.title, plant.keywords, ...topics].join(' '));
+    return words.every((word) => index.includes(word));
+  });
+  if (!matches.length) {
+    searchStatus.textContent = 'Kein Treffer. Versuchen Sie Dipladenia oder Eukalyptus.';
+    return;
+  }
+  for (const plant of matches) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    const matchingTopic = Object.values(plant.topics).find(([label]) => words.includes(normalize(label)));
+    link.href = matchingTopic ? plant.url + '#' + matchingTopic[1] : plant.url;
+    link.textContent = plant.title;
+    item.append(link);
+    results.append(item);
+  }
+  results.hidden = false;
+  searchStatus.textContent = matches.length === 1 ? '1 Ratgeber gefunden' : matches.length + ' Ratgeber gefunden';
+});
+
+const plantSelect = document.querySelector('#finder-plant');
+const topicSelect = document.querySelector('#finder-topic');
+const answer = document.querySelector('#finder-answer');
+const articleLink = document.querySelector('#finder-link');
+
+function showAnswer() {
+  const plant = plants[plantSelect.value];
+  const [, section, text] = plant.topics[topicSelect.value];
+  answer.textContent = text;
+  articleLink.href = plant.url + '#' + section;
+  articleLink.textContent = 'Zum ' + plant.name + '-Ratgeber';
+}
+
+function updateTopics() {
+  const previous = topicSelect.value;
+  const topics = plants[plantSelect.value].topics;
+  topicSelect.replaceChildren(...Object.entries(topics).map(([key, [label]]) => new Option(label, key)));
+  if (Object.hasOwn(topics, previous)) topicSelect.value = previous;
+  showAnswer();
+}
+
+plantSelect.addEventListener('change', updateTopics);
+topicSelect.addEventListener('change', showAnswer);
+updateTopics();
+plantSelect.closest('.finder-controls').hidden = false;
+
+const seasons = [
+  ['Im Frühling', 'Gewöhnen Sie Ihre Dipladenia schrittweise an helleres Licht. Stellen Sie sie erst bei stabil milden Nächten ohne Frostgefahr wieder ins Freie.', 'dipladenia-pflegen.html#ueberwintern'],
+  ['Im Sommer', 'An warmen Tagen braucht die Dipladenia mehr Wasser. Prüfen Sie vor dem Gießen, ob die obere Erdschicht leicht angetrocknet ist.', 'dipladenia-pflegen.html#giessen'],
+  ['Im Herbst', 'Bringen Sie Ihre Dipladenia vor dem ersten Frost an einen hellen und frostfreien Platz.', 'dipladenia-pflegen.html#ueberwintern'],
+  ['Im Winter', 'Kontrollieren Sie die Erde im Eukalyptuskübel an frostfreien Tagen. Gießen Sie bei Bedarf und lassen Sie überschüssiges Wasser ablaufen.', 'eukalyptus-ueberwintern.html#kuebel']
+];
+const month = Number(new Intl.DateTimeFormat('de-DE', { month: 'numeric', timeZone: 'Europe/Berlin' }).format(new Date()));
+const [season, tip, seasonalUrl] = seasons[Math.floor((month + 9) % 12 / 3)];
+document.querySelector('#season-title').textContent = season;
+document.querySelector('#season-tip').textContent = tip;
+const seasonLink = document.querySelector('#season-link');
+seasonLink.href = seasonalUrl;
+seasonLink.textContent = 'Pflegetipp nachlesen';
