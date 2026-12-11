@@ -2,7 +2,7 @@ const plants = {
   dipladenia: {
     name: 'Dipladenia',
     title: 'Dipladenia pflegen',
-    url: 'dipladenia-pflegen.html',
+    url: '/dipladenia-pflegen',
     keywords: 'Mandevilla Balkon Kübel Sorten Gefäße Blüten',
     topics: {
       winter: ['Überwintern', 'ueberwintern', 'Stellen Sie die Dipladenia vor dem ersten Frost hell und frostfrei. Gießen Sie im Winter sparsamer.'],
@@ -15,7 +15,7 @@ const plants = {
   eukalyptus: {
     name: 'Eukalyptus',
     title: 'Eukalyptus überwintern',
-    url: 'eukalyptus-ueberwintern.html',
+    url: '/eukalyptus-ueberwintern',
     keywords: 'Eucalyptus Frost Beet Kübel Topf drinnen Winterquartier',
     topics: {
       winter: ['Überwintern', 'kuebel', 'Schützen Sie den Kübel vor längerem Frost. Bringen Sie ihn bei Bedarf vorübergehend an einen hellen, frostfreien Platz.'],
@@ -55,7 +55,7 @@ search.addEventListener('input', () => {
     const item = document.createElement('li');
     const link = document.createElement('a');
     const matchingTopic = Object.values(plant.topics).find(([label]) => words.includes(normalize(label)));
-    link.href = plant.name === 'Dipladenia' && matchingTopic?.[0] === 'Schneiden' ? 'dipladenia-schneiden.html' : matchingTopic ? plant.url + '#' + matchingTopic[1] : plant.url;
+    link.href = plant.name === 'Dipladenia' && matchingTopic?.[0] === 'Schneiden' ? '/dipladenia-schneiden' : matchingTopic ? plant.url + '#' + matchingTopic[1] : plant.url;
     link.textContent = plant.name === 'Dipladenia' && matchingTopic?.[0] === 'Schneiden' ? 'Dipladenia schneiden' : plant.title;
     item.append(link);
     results.append(item);
@@ -73,7 +73,7 @@ function showAnswer() {
   const plant = plants[plantSelect.value];
   const [, section, text] = plant.topics[topicSelect.value];
   answer.textContent = text;
-  articleLink.href = plantSelect.value === 'dipladenia' && topicSelect.value === 'cut' ? 'dipladenia-schneiden.html' : plant.url + '#' + section;
+  articleLink.href = plantSelect.value === 'dipladenia' && topicSelect.value === 'cut' ? '/dipladenia-schneiden' : plant.url + '#' + section;
   articleLink.textContent = 'Zum ' + plant.name + '-Ratgeber';
 }
 
@@ -91,10 +91,10 @@ updateTopics();
 plantSelect.closest('.finder-controls').hidden = false;
 
 const seasons = [
-  ['Im Frühling', 'Gewöhnen Sie Ihre Dipladenia schrittweise an helleres Licht. Stellen Sie sie erst bei stabil milden Nächten ohne Frostgefahr wieder ins Freie.', 'dipladenia-pflegen.html#ueberwintern'],
-  ['Im Sommer', 'An warmen Tagen braucht die Dipladenia mehr Wasser. Prüfen Sie vor dem Gießen, ob die obere Erdschicht leicht angetrocknet ist.', 'dipladenia-pflegen.html#giessen'],
-  ['Im Herbst', 'Bringen Sie Ihre Dipladenia vor dem ersten Frost an einen hellen und frostfreien Platz.', 'dipladenia-pflegen.html#ueberwintern'],
-  ['Im Winter', 'Kontrollieren Sie die Erde im Eukalyptuskübel an frostfreien Tagen. Gießen Sie bei Bedarf und lassen Sie überschüssiges Wasser ablaufen.', 'eukalyptus-ueberwintern.html#kuebel']
+  ['Im Frühling', 'Gewöhnen Sie Ihre Dipladenia schrittweise an helleres Licht. Stellen Sie sie erst bei stabil milden Nächten ohne Frostgefahr wieder ins Freie.', '/dipladenia-pflegen#ueberwintern'],
+  ['Im Sommer', 'An warmen Tagen braucht die Dipladenia mehr Wasser. Prüfen Sie vor dem Gießen, ob die obere Erdschicht leicht angetrocknet ist.', '/dipladenia-pflegen#giessen'],
+  ['Im Herbst', 'Bringen Sie Ihre Dipladenia vor dem ersten Frost an einen hellen und frostfreien Platz.', '/dipladenia-pflegen#ueberwintern'],
+  ['Im Winter', 'Kontrollieren Sie die Erde im Eukalyptuskübel an frostfreien Tagen. Gießen Sie bei Bedarf und lassen Sie überschüssiges Wasser ablaufen.', '/eukalyptus-ueberwintern#kuebel']
 ];
 const month = Number(new Intl.DateTimeFormat('de-DE', { month: 'numeric', timeZone: 'Europe/Berlin' }).format(new Date()));
 const [season, tip, seasonalUrl] = seasons[Math.floor((month + 9) % 12 / 3)];
