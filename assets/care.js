@@ -55,8 +55,8 @@ search.addEventListener('input', () => {
     const item = document.createElement('li');
     const link = document.createElement('a');
     const matchingTopic = Object.values(plant.topics).find(([label]) => words.includes(normalize(label)));
-    link.href = matchingTopic ? plant.url + '#' + matchingTopic[1] : plant.url;
-    link.textContent = plant.title;
+    link.href = plant.name === 'Dipladenia' && matchingTopic?.[0] === 'Schneiden' ? 'dipladenia-schneiden.html' : matchingTopic ? plant.url + '#' + matchingTopic[1] : plant.url;
+    link.textContent = plant.name === 'Dipladenia' && matchingTopic?.[0] === 'Schneiden' ? 'Dipladenia schneiden' : plant.title;
     item.append(link);
     results.append(item);
   }
@@ -73,7 +73,7 @@ function showAnswer() {
   const plant = plants[plantSelect.value];
   const [, section, text] = plant.topics[topicSelect.value];
   answer.textContent = text;
-  articleLink.href = plant.url + '#' + section;
+  articleLink.href = plantSelect.value === 'dipladenia' && topicSelect.value === 'cut' ? 'dipladenia-schneiden.html' : plant.url + '#' + section;
   articleLink.textContent = 'Zum ' + plant.name + '-Ratgeber';
 }
 
