@@ -3,13 +3,17 @@ const plants = {
     name: 'Dipladenia',
     title: 'Dipladenia pflegen',
     url: '/dipladenia-pflegen',
-    keywords: 'Mandevilla Balkon Kübel Sorten Gefäße Blüten',
+    keywords: 'Mandevilla Balkon Kübel Sorten Gefäße Blüten Stecklinge Katze Katzen Hunde Blattverlust verliert Blätter winterhart Keller Wohnung Sundaville',
     topics: {
       winter: ['Überwintern', 'ueberwintern', 'Stellen Sie die Dipladenia vor dem ersten Frost hell und frostfrei. Gießen Sie im Winter sparsamer.'],
       water: ['Gießen', 'giessen', 'Gießen Sie, sobald die obere Erdschicht leicht trocken ist. Lassen Sie überschüssiges Wasser ablaufen und leeren Sie den Untersetzer.'],
       feed: ['Düngen', 'duengen', 'Verwenden Sie während des Wachstums und der Blüte einen Dünger für Blühpflanzen. Dosieren Sie ihn nach Herstellerangabe.'],
       place: ['Standort', 'standort', 'Wählen Sie einen hellen, warmen Platz. Schützen Sie die Pflanze vor starkem Wind und anhaltendem Regen.'],
-      cut: ['Schneiden', 'sommerpflege', 'Kürzen Sie zu lange oder beschädigte Triebe vorsichtig. Richten Sie neue Triebe rankender Sorten an der Kletterhilfe aus.']
+      cut: ['Schneiden', 'sommerpflege', 'Kürzen Sie zu lange oder beschädigte Triebe vorsichtig. Richten Sie neue Triebe rankender Sorten an der Kletterhilfe aus.'],
+      leaves: ['Gelbe Blätter', 'check', 'Prüfen Sie die Erde, den Standort und die Blattunterseiten.'],
+      propagate: ['Vermehren', 'anleitung', 'Wählen Sie gesunde Triebstecklinge und halten Sie die Anzuchterde leicht feucht.'],
+      bloom: ['Blüht nicht', 'licht', 'Prüfen Sie Licht, Wasser, Düngung und Rückschnitt.'],
+      toxicity: ['Giftig', 'katzen', 'Vermeiden Sie den Kontakt mit dem Milchsaft und halten Sie die Pflanze von Kindern und Haustieren fern.']
     }
   },
   eukalyptus: {
@@ -25,6 +29,8 @@ const plants = {
     }
   }
 };
+
+const topicRoutes = { 'Überwintern': '/dipladenia-ueberwintern', 'Schneiden': '/dipladenia-schneiden', 'Gelbe Blätter': '/dipladenia-gelbe-blaetter', 'Vermehren': '/dipladenia-vermehren', 'Blüht nicht': '/dipladenia-blueht-nicht', 'Giftig': '/dipladenia-giftig' };
 
 const search = document.querySelector('#plant-search');
 const results = document.querySelector('#search-results');
@@ -54,9 +60,9 @@ search.addEventListener('input', () => {
   for (const plant of matches) {
     const item = document.createElement('li');
     const link = document.createElement('a');
-    const matchingTopic = Object.values(plant.topics).find(([label]) => words.includes(normalize(label)));
-    link.href = plant.name === 'Dipladenia' && matchingTopic?.[0] === 'Schneiden' ? '/dipladenia-schneiden' : matchingTopic ? plant.url + '#' + matchingTopic[1] : plant.url;
-    link.textContent = plant.name === 'Dipladenia' && matchingTopic?.[0] === 'Schneiden' ? 'Dipladenia schneiden' : plant.title;
+    const matchingTopic = Object.values(plant.topics).find(([label]) => words.some(word => normalize(label).split(/\s+/).includes(word)));
+    link.href = plant.name === 'Dipladenia' && topicRoutes[matchingTopic?.[0]] ? topicRoutes[matchingTopic[0]] : matchingTopic ? plant.url + '#' + matchingTopic[1] : plant.url;
+    link.textContent = plant.name === 'Dipladenia' && topicRoutes[matchingTopic?.[0]] ? 'Dipladenia: ' + matchingTopic[0] : plant.title;
     item.append(link);
     results.append(item);
   }
@@ -71,9 +77,9 @@ const articleLink = document.querySelector('#finder-link');
 
 function showAnswer() {
   const plant = plants[plantSelect.value];
-  const [, section, text] = plant.topics[topicSelect.value];
+  const [label, section, text] = plant.topics[topicSelect.value];
   answer.textContent = text;
-  articleLink.href = plantSelect.value === 'dipladenia' && topicSelect.value === 'cut' ? '/dipladenia-schneiden' : plant.url + '#' + section;
+  articleLink.href = plantSelect.value === 'dipladenia' && topicRoutes[label] ? topicRoutes[label] : plant.url + '#' + section;
   articleLink.textContent = 'Zum ' + plant.name + '-Ratgeber';
 }
 
@@ -91,9 +97,9 @@ updateTopics();
 plantSelect.closest('.finder-controls').hidden = false;
 
 const seasons = [
-  ['Im Frühling', 'Gewöhnen Sie Ihre Dipladenia schrittweise an helleres Licht. Stellen Sie sie erst bei stabil milden Nächten ohne Frostgefahr wieder ins Freie.', '/dipladenia-pflegen#ueberwintern'],
+  ['Im Frühling', 'Gewöhnen Sie Ihre Dipladenia schrittweise an helleres Licht. Stellen Sie sie erst bei stabil milden Nächten ohne Frostgefahr wieder ins Freie.', '/dipladenia-ueberwintern'],
   ['Im Sommer', 'An warmen Tagen braucht die Dipladenia mehr Wasser. Prüfen Sie vor dem Gießen, ob die obere Erdschicht leicht angetrocknet ist.', '/dipladenia-pflegen#giessen'],
-  ['Im Herbst', 'Bringen Sie Ihre Dipladenia vor dem ersten Frost an einen hellen und frostfreien Platz.', '/dipladenia-pflegen#ueberwintern'],
+  ['Im Herbst', 'Bringen Sie Ihre Dipladenia vor dem ersten Frost an einen hellen und frostfreien Platz.', '/dipladenia-ueberwintern'],
   ['Im Winter', 'Kontrollieren Sie die Erde im Eukalyptuskübel an frostfreien Tagen. Gießen Sie bei Bedarf und lassen Sie überschüssiges Wasser ablaufen.', '/eukalyptus-ueberwintern#kuebel']
 ];
 const month = Number(new Intl.DateTimeFormat('de-DE', { month: 'numeric', timeZone: 'Europe/Berlin' }).format(new Date()));
