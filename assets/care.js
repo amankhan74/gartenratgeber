@@ -10,6 +10,7 @@ const plants = {
       feed: ['Düngen', 'duengen', 'Verwenden Sie während des Wachstums und der Blüte einen Dünger für Blühpflanzen. Dosieren Sie ihn nach Herstellerangabe.'],
       place: ['Standort', 'standort', 'Wählen Sie einen hellen, warmen Platz. Schützen Sie die Pflanze vor starkem Wind und anhaltendem Regen.'],
       cut: ['Schneiden', 'sommerpflege', 'Kürzen Sie zu lange oder beschädigte Triebe vorsichtig. Richten Sie neue Triebe rankender Sorten an der Kletterhilfe aus.'],
+      varieties: ['Sorten und Farben', 'vergleich', 'Wählen Sie kompakte Sorten für den Balkonkasten und rankende Sorten für das Spalier.'],
       pests: ['Krankheiten und Schädlinge', 'vergleich', 'Prüfen Sie Blattunterseiten und Triebspitzen auf Gespinste, klebrige Beläge und kleine Tiere.'],
       leaves: ['Gelbe Blätter', 'check', 'Prüfen Sie die Erde, den Standort und die Blattunterseiten.'],
       propagate: ['Vermehren', 'anleitung', 'Wählen Sie gesunde Triebstecklinge und halten Sie die Anzuchterde leicht feucht.'],
@@ -31,7 +32,7 @@ const plants = {
   }
 };
 
-const topicRoutes = { 'Krankheiten und Schädlinge': '/dipladenia-krankheiten-schaedlinge', 'Überwintern': '/dipladenia-ueberwintern', 'Schneiden': '/dipladenia-schneiden', 'Gelbe Blätter': '/dipladenia-gelbe-blaetter', 'Vermehren': '/dipladenia-vermehren', 'Blüht nicht': '/dipladenia-blueht-nicht', 'Giftig': '/dipladenia-giftig' };
+const topicRoutes = { 'Sorten und Farben': '/dipladenia-sorten', 'Krankheiten und Schädlinge': '/dipladenia-krankheiten-schaedlinge', 'Überwintern': '/dipladenia-ueberwintern', 'Schneiden': '/dipladenia-schneiden', 'Gelbe Blätter': '/dipladenia-gelbe-blaetter', 'Vermehren': '/dipladenia-vermehren', 'Blüht nicht': '/dipladenia-blueht-nicht', 'Giftig': '/dipladenia-giftig' };
 
 const search = document.querySelector('#plant-search');
 const results = document.querySelector('#search-results');
@@ -43,6 +44,7 @@ const normalize = (text) => text.toLowerCase().replaceAll('ß', 'ss')
 search.closest('.search-ui').hidden = false;
 search.addEventListener('input', () => {
   const query = normalize(search.value.trim())
+    .replace(/\b(?:arten|wuchsformen|hangend|aufrecht|blutenfarben)\b/g, 'sorten')
     .replace(/\b(?:blattlause|lause|spinnmilben|wolllause|schildlause|blattflecken|braune flecken|pilzbefall)\b/g, 'schadlinge');
   results.replaceChildren();
   results.hidden = true;
