@@ -10,6 +10,7 @@ const plants = {
       feed: ['Düngen', 'duengen', 'Verwenden Sie während des Wachstums und der Blüte einen Dünger für Blühpflanzen. Dosieren Sie ihn nach Herstellerangabe.'],
       place: ['Standort', 'standort', 'Wählen Sie einen hellen, warmen Platz. Schützen Sie die Pflanze vor starkem Wind und anhaltendem Regen.'],
       cut: ['Schneiden', 'sommerpflege', 'Kürzen Sie zu lange oder beschädigte Triebe vorsichtig. Richten Sie neue Triebe rankender Sorten an der Kletterhilfe aus.'],
+      pests: ['Krankheiten und Schädlinge', 'vergleich', 'Prüfen Sie Blattunterseiten und Triebspitzen auf Gespinste, klebrige Beläge und kleine Tiere.'],
       leaves: ['Gelbe Blätter', 'check', 'Prüfen Sie die Erde, den Standort und die Blattunterseiten.'],
       propagate: ['Vermehren', 'anleitung', 'Wählen Sie gesunde Triebstecklinge und halten Sie die Anzuchterde leicht feucht.'],
       bloom: ['Blüht nicht', 'licht', 'Prüfen Sie Licht, Wasser, Düngung und Rückschnitt.'],
@@ -30,7 +31,7 @@ const plants = {
   }
 };
 
-const topicRoutes = { 'Überwintern': '/dipladenia-ueberwintern', 'Schneiden': '/dipladenia-schneiden', 'Gelbe Blätter': '/dipladenia-gelbe-blaetter', 'Vermehren': '/dipladenia-vermehren', 'Blüht nicht': '/dipladenia-blueht-nicht', 'Giftig': '/dipladenia-giftig' };
+const topicRoutes = { 'Krankheiten und Schädlinge': '/dipladenia-krankheiten-schaedlinge', 'Überwintern': '/dipladenia-ueberwintern', 'Schneiden': '/dipladenia-schneiden', 'Gelbe Blätter': '/dipladenia-gelbe-blaetter', 'Vermehren': '/dipladenia-vermehren', 'Blüht nicht': '/dipladenia-blueht-nicht', 'Giftig': '/dipladenia-giftig' };
 
 const search = document.querySelector('#plant-search');
 const results = document.querySelector('#search-results');
@@ -41,7 +42,8 @@ const normalize = (text) => text.toLowerCase().replaceAll('ß', 'ss')
 
 search.closest('.search-ui').hidden = false;
 search.addEventListener('input', () => {
-  const query = normalize(search.value.trim());
+  const query = normalize(search.value.trim())
+    .replace(/\b(?:blattlause|lause|spinnmilben|wolllause|schildlause|blattflecken|braune flecken|pilzbefall)\b/g, 'schadlinge');
   results.replaceChildren();
   results.hidden = true;
   searchStatus.textContent = '';
@@ -60,7 +62,7 @@ search.addEventListener('input', () => {
   for (const plant of matches) {
     const item = document.createElement('li');
     const link = document.createElement('a');
-    const matchingTopic = Object.values(plant.topics).find(([label]) => words.some(word => normalize(label).split(/\s+/).includes(word)));
+    const matchingTopic = Object.values(plant.topics).find(([label]) => words.some(word => word !== 'und' && normalize(label).split(/\s+/).includes(word)));
     link.href = plant.name === 'Dipladenia' && topicRoutes[matchingTopic?.[0]] ? topicRoutes[matchingTopic[0]] : matchingTopic ? plant.url + '#' + matchingTopic[1] : plant.url;
     link.textContent = plant.name === 'Dipladenia' && topicRoutes[matchingTopic?.[0]] ? 'Dipladenia: ' + matchingTopic[0] : plant.title;
     item.append(link);
