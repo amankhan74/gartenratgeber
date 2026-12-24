@@ -29,6 +29,21 @@ const plants = {
       place: ['Standort im Winter', 'drinnen', 'Wählen Sie drinnen einen hellen, kühlen Standort. Gießen Sie so, dass der Ballen weder austrocknet noch im Wasser steht.'],
       frost: ['Winterhärte', 'winterhart', 'Prüfen Sie die Sorte auf dem Etikett. Ein Kübel kühlt schneller aus als ein gut eingewachsener Wurzelballen im Beet.']
     }
+  },
+  ritterstern: {
+    name: 'Ritterstern (Amaryllis)',
+    title: 'Ritterstern (Amaryllis): Pflege und neue Blüten',
+    url: '/ritterstern-pflege',
+    keywords: 'Hippeastrum Zwiebel Zimmerpflanze Weihnachtszeit Weihnachten verblüht Pflege pflegen Ruhezeit Blüte Blüten Winter Sommer Wachs',
+    topics: {
+      place: ['Standort', 'standort', 'Hell und frostfrei aufstellen. Während der Blüte verlängert ein kühlerer Platz oft die Blütezeit.'],
+      water: ['Gießen', 'giessen', 'Gießen Sie bei leicht trockener Erdoberfläche und lassen Sie überschüssiges Wasser ablaufen.'],
+      feed: ['Düngen', 'giessen', 'Düngen Sie während des Blattwachstums nach Herstellerangabe. In der Ruhephase nicht düngen.'],
+      care: ['Nach der Blüte', 'jahreslauf', 'Verwelkte Blüten entfernen und grüne Blätter für die nächste Blüte erhalten.'],
+      rest: ['Ruhezeit', 'jahreslauf', 'Im Herbst das Gießen reduzieren, Düngen einstellen und die Zwiebel ungefähr acht Wochen kühl und frostfrei ruhen lassen.'],
+      holiday: ['Weihnachten', 'weihnachten', 'Eine ausgeruhte Zwiebel etwa sechs bis acht Wochen vor der gewünschten Blüte eintopfen.'],
+      bloom: ['Blüht nicht', 'probleme', 'Prüfen Sie die Reserven der Zwiebel, das Licht im Sommer und die Ruhezeit im Herbst.']
+    }
   }
 };
 
@@ -58,7 +73,7 @@ search.addEventListener('input', () => {
     return words.every((word) => index.includes(word));
   });
   if (!matches.length) {
-    searchStatus.textContent = 'Kein Treffer. Versuchen Sie Dipladenia oder Eukalyptus.';
+    searchStatus.textContent = 'Kein Treffer. Versuchen Sie Dipladenia, Eukalyptus oder Amaryllis.';
     return;
   }
   for (const plant of matches) {
